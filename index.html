@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>횡스크롤 전투 시험판 S01</title>
+<style>
+html,body{margin:0;height:100%;background:#07080d;color:#d9dbe6;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;outline:none;background:#07080d}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07080d;text-align:center;padding:20px}
+h1{font-size:26px;margin:0;color:#dbbb75}
+#bar{width:min(420px,80vw);height:8px;background:#1c1f2c}
+#fill{height:100%;width:0;background:#b02630}
+p{margin:0;line-height:1.7;color:#a9aec0}
+button{font:inherit;font-size:20px;padding:12px 44px;color:#eee;background:#2a2c3e;border:1px solid #dbbb75;cursor:pointer}
+#msg{white-space:pre-wrap;color:#ff8d80}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="load">
+  <h1>횡스크롤 전투 시험판 S01</h1>
+  <div id="bar"><div id="fill"></div></div>
+  <p>A / D 이동 · Space 점프 · J 공격 (이어 누르면 3타)<br>R 초기화 · Esc 설정 · F1 시험 도구 · F3 판정 보기<br>키보드가 있는 PC용입니다.</p>
+  <button id="start" hidden>시작</button>
+  <div id="msg"></div>
+</div>
+<script src="Build/1cc6e66d3638265724cd8b39c658f6c1.loader.js"></script>
+<script>
+const c=document.getElementById('unity-canvas'),load=document.getElementById('load'),msg=document.getElementById('msg');
+function fit(){const w=innerWidth,h=innerHeight,k=Math.min(w/16,h/9);c.style.width=k*16+'px';c.style.height=k*9+'px'}
+fit();addEventListener('resize',fit);
+// 브라우저 도움말·찾기·스크롤이 게임 키를 가로채지 않게 한다
+addEventListener('keydown',e=>{if(['F1','F3','Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault()},true);
+createUnityInstance(c,{dataUrl:'Build/fdf5adffe6ade6f95580b388b5f7b476.data.unityweb',frameworkUrl:'Build/5445b7cef9a3a3af949534e2a434ee46.framework.js.unityweb',codeUrl:'Build/666bc5c3dc5d6a51770f679fa03ddb2f.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",showBanner:(m,t)=>{if(t==='error')msg.textContent=m}},
+ p=>document.getElementById('fill').style.width=100*p+'%')
+.then(u=>{window.game=u;const b=document.getElementById('start');b.hidden=false;b.onclick=()=>{load.remove();c.focus();u.SendMessage('게임','WebStart')};b.focus()})
+.catch(e=>msg.textContent='실행하지 못했습니다: '+e);
+</script>
+</body>
+</html>

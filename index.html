@@ -54,12 +54,16 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 async function wide(){ // iPhone은 지원하지 않는다. 실패해도 그대로 진행한다
   try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
 }
-createUnityInstance(c,{dataUrl:'Build/4b2484a5e1e6acb9a402f634e1978bb2.data.unityweb',frameworkUrl:'Build/9ddba85c8d541302557b0c9c6626c928.framework.js.unityweb',codeUrl:'Build/f543a411defa9a5c749a35917b3c3f01.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
+// 휴대폰이 옛 페이지를 기억하고 있어도 새 버전으로 스스로 바뀐다. 주소에 버전을 붙여 기억된 페이지를 비켜 간다
+const build='4b2484a5e1e6acb9a402f634e1978bb2.data.unityweb',tag=new URLSearchParams(location.search);
+const go=v=>{const u=new URL(location.href);u.search='';u.searchParams.set('v',v);location.replace(u)};
+const fresh=fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==build&&tag.get('v')!==t.slice(0,8)){go(t.slice(0,8));return true}}).catch(()=>{});
+fresh.then(moved=>moved||createUnityInstance(c,{dataUrl:'Build/4b2484a5e1e6acb9a402f634e1978bb2.data.unityweb',frameworkUrl:'Build/9ddba85c8d541302557b0c9c6626c928.framework.js.unityweb',codeUrl:'Build/f543a411defa9a5c749a35917b3c3f01.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
  devicePixelRatio:Math.min(devicePixelRatio||1,touch?2:3),
  showBanner:(m,t)=>{if(t==='error')msg.textContent=m}},
  p=>$('fill').style.width=100*p+'%')
 .then(u=>{window.game=u;const b=$('start');b.hidden=false;b.onclick=()=>{if(touch)wide();load.remove();c.focus();u.SendMessage('게임','WebStart')};b.focus()})
-.catch(e=>msg.textContent='실행하지 못했습니다: '+e);
+.catch(e=>{if(!tag.has('retry')){const u=new URL(location.href);u.searchParams.set('retry',Date.now());location.replace(u);return}msg.textContent='실행하지 못했습니다. 잠시 뒤 새로고침해 주세요.\n'+String(e).slice(0,120)}));
 </script>
 </body>
 </html>

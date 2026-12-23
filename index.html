@@ -33,13 +33,13 @@ button{font:inherit;font-size:20px;padding:12px 44px;color:#eee;background:#2a2c
 <div id="load">
   <h1>횡스크롤 전투 시험판 S01</h1>
   <div id="bar"><div id="fill"></div></div>
-  <p class="pc">A / D 이동 · Space 점프 · J 공격 (이어 누르면 3타)<br>R 초기화 · Esc 설정 · F1 시험 도구 · F3 판정 보기</p>
-  <p class="phone">왼쪽 아무 곳이나 눌러 밀면 이동 · 오른쪽 엄지로 공격과 점프<br>공격을 이어 누르면 3타 · 오른쪽 위 II 버튼은 설정<span id="ios" hidden><br>주소창이 거슬리면 공유 → 홈 화면에 추가로 열어 주세요</span></p>
+  <p class="pc">A / D 이동 · Space 점프 · J 공격 (이어 누르면 3타) · K 패링<br>R 초기화 · Esc 설정 · F1 시험 도구 · F3 판정 보기</p>
+  <p class="phone">왼쪽 아무 곳이나 눌러 밀면 이동 · 오른쪽 엄지로 공격 · 점프 · 패링<br>붉게 번쩍이면 패링, 보라색은 점프 · 오른쪽 위 II 버튼은 설정<span id="ios" hidden><br>주소창이 거슬리면 공유 → 홈 화면에 추가로 열어 주세요</span></p>
   <button id="start" hidden>시작</button>
   <div id="msg"></div>
 </div>
 <div id="turn">휴대폰을 가로로 돌려 주세요<br><span style="font-size:15px;color:#a9aec0">돌아가지 않으면 화면 회전 잠금을 풀어 주세요</span></div>
-<script src="Build/78e5290180212ce19a2c24d89ac3c9cc.loader.js"></script>
+<script src="Build/0655efe26347214972803337ff342047.loader.js"></script>
 <script>
 const $=id=>document.getElementById(id),c=$('unity-canvas'),load=$('load'),msg=$('msg');
 const touch=matchMedia('(pointer:coarse)').matches,ios=/iPhone|iPod/.test(navigator.userAgent);
@@ -54,7 +54,7 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 async function wide(){ // iPhone은 지원하지 않는다. 실패해도 그대로 진행한다
   try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
 }
-createUnityInstance(c,{dataUrl:'Build/24c4c4ae573c5cdc6e0266ff282afb5d.data.unityweb',frameworkUrl:'Build/2900251c850d76cfd823663ccd3dd46c.framework.js.unityweb',codeUrl:'Build/9ce0501f511ac1b1cfff06b08040d7a1.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
+createUnityInstance(c,{dataUrl:'Build/4b2484a5e1e6acb9a402f634e1978bb2.data.unityweb',frameworkUrl:'Build/9ddba85c8d541302557b0c9c6626c928.framework.js.unityweb',codeUrl:'Build/f543a411defa9a5c749a35917b3c3f01.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
  devicePixelRatio:Math.min(devicePixelRatio||1,touch?2:3),
  showBanner:(m,t)=>{if(t==='error')msg.textContent=m}},
  p=>$('fill').style.width=100*p+'%')

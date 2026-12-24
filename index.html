@@ -33,13 +33,13 @@ button{font:inherit;font-size:20px;padding:12px 44px;color:#eee;background:#2a2c
 <div id="load">
   <h1>횡스크롤 전투 시험판 S01</h1>
   <div id="bar"><div id="fill"></div></div>
-  <p class="pc">A / D 이동 · Space 점프 · J 공격 (이어 누르면 3타) · K 패링 · L 구르기<br>R 초기화 · Esc 설정 · F1 시험 도구 · F3 판정 보기</p>
-  <p class="phone">왼쪽 아무 곳이나 눌러 밀면 이동 · 오른쪽 엄지로 공격 · 점프 · 패링 · 구르기<br>붉게 번쩍이면 패링, 보라색은 뛰거나 구르기 · 오른쪽 위 II 버튼은 설정<span id="ios" hidden><br>주소창이 거슬리면 공유 → 홈 화면에 추가로 열어 주세요</span></p>
+  <p class="pc">A / D 이동 · Space 점프 · J 공격 (이어 누르면 3타) · K 패링 · L 구르기 · I 스킬<br>패링한 뒤 공격하면 반격기 · 때리고 패링해 힘이 차면 스킬<br>R 초기화 · Esc 설정 · F1 시험 도구 · F3 판정 보기</p>
+  <p class="phone">왼쪽 아무 곳이나 눌러 밀면 이동 · 오른쪽 엄지로 공격 · 점프 · 패링 · 구르기<br>붉게 번쩍이면 패링, 보라색은 뛰거나 구르기<br>패링한 뒤 공격하면 반격기 · 스킬 버튼이 가득 차면 스킬<br>오른쪽 위 II 버튼은 설정<span id="ios" hidden><br>주소창이 거슬리면 공유 → 홈 화면에 추가로 열어 주세요</span></p>
   <button id="start" hidden>시작</button>
   <div id="msg"></div>
 </div>
 <div id="turn">휴대폰을 가로로 돌려 주세요<br><span style="font-size:15px;color:#a9aec0">돌아가지 않으면 화면 회전 잠금을 풀어 주세요</span></div>
-<script src="Build/1f897f4e567a4a9fc82597d75a88e730.loader.js"></script>
+<script src="Build/a0bb96dd2e4f440ce02d19c19077d6b9.loader.js"></script>
 <script>
 const $=id=>document.getElementById(id),c=$('unity-canvas'),load=$('load'),msg=$('msg');
 const touch=matchMedia('(pointer:coarse)').matches,ios=/iPhone|iPod/.test(navigator.userAgent);
@@ -55,10 +55,10 @@ async function wide(){ // iPhone은 지원하지 않는다. 실패해도 그대�
   try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
 }
 // 휴대폰이 옛 페이지를 기억하고 있어도 새 버전으로 스스로 바뀐다. 주소에 버전을 붙여 기억된 페이지를 비켜 간다
-const build='cf23aa950062f80a189f0b860951cf88.data.unityweb',tag=new URLSearchParams(location.search);
+const build='80489318289c387daa4ef383658c1ac1.data.unityweb',tag=new URLSearchParams(location.search);
 const go=v=>{const u=new URL(location.href);u.search='';u.searchParams.set('v',v);location.replace(u)};
 const fresh=fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==build&&tag.get('v')!==t.slice(0,8)){go(t.slice(0,8));return true}}).catch(()=>{});
-fresh.then(moved=>moved||createUnityInstance(c,{dataUrl:'Build/cf23aa950062f80a189f0b860951cf88.data.unityweb',frameworkUrl:'Build/9eccc17ac013fe88101719c93aefc17d.framework.js.unityweb',codeUrl:'Build/bac7909d669b1dc167652e1a8b00e962.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
+fresh.then(moved=>moved||createUnityInstance(c,{dataUrl:'Build/80489318289c387daa4ef383658c1ac1.data.unityweb',frameworkUrl:'Build/1909a0491f62c60d02facb2c24ede2c6.framework.js.unityweb',codeUrl:'Build/ad068482d50d9b567863c9108d55afc1.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"SideScroll",productName:"SideScroll S01",productVersion:"0.1.0",
  devicePixelRatio:Math.min(devicePixelRatio||1,touch?2:3),
  showBanner:(m,t)=>{if(t==='error')msg.textContent=m}},
  p=>$('fill').style.width=100*p+'%')
